@@ -1,0 +1,187 @@
+{
+  "_info": "En post per filterartikel. Modeller i modeller.json pekar hit via 'filter'. 'status': verifierad | delvis | ska-verifieras. Fyll i 'pris' (kr inkl. moms per leverans) när grossistpriset är klart. Uppgifterna kommer från researchrapporten 2026-12-10 och ska stämmas av med grossist innan lansering.",
+  "nibe-445": {
+    "namn": "Filterduk 445 × 196 mm",
+    "typ": "duk",
+    "klippaHorn": true,
+    "bredd": 445,
+    "hojd": 196,
+    "delar": [
+      { "plats": "Frånluft", "matt": "445 × 196 mm, klippta hörn", "klass": "G2 enligt de flesta källor (G4 förekommer)" }
+    ],
+    "ersatter": "NIBE 225701 (4-pack), RSK 6212596",
+    "tillverkarensRad": "Påminnelse var 3:e månad, byte ca 1 gång/år (NIBE F730-manual)",
+    "pris": null,
+    "status": "delvis",
+    "kommentar": "NIBE-art.nr och intervall ur manual. Mått och klass från återförsäljare; klassen skiljer sig mellan källor.",
+    "kallor": [
+      "https://oresundsvvs.se/produkter/reservdelartillbehor/nibe-filter-1-pack-till-f370-f730-f750-flms45-sam40-vck11-vck12/",
+      "https://www.brfvartriangeln.se/dokument/Anv%C3%A4ndarhandbok%20NIBE.pdf"
+    ]
+  },
+  "nibe-s735": {
+    "namn": "Filterkassett 228 × 198 × 35 mm",
+    "typ": "kassett",
+    "bredd": 228,
+    "hojd": 198,
+    "delar": [
+      { "plats": "Frånluft", "matt": "228 × 198 × 35 mm", "klass": "G4" }
+    ],
+    "ersatter": "NIBE 060233, RSK 6259081",
+    "tillverkarensRad": "Byts (rengörs inte) minst 1 gång/år. Påminnelse var 3:e månad.",
+    "pris": null,
+    "status": "verifierad",
+    "kommentar": "Verifierad: grossist (Ahlsell) och NIBE-manual.",
+    "kallor": [
+      "https://www.ahlsell.se/products/varme--sanitet/varme/varmepumpar/franluftsvarmepumpar/6259081-4---filter-s735-4-pack-nibe",
+      "https://assetstore.nibe.se/hcms/v2.3/entity/document/876055/storage/ODc2MDU1LzAvbWFzdGVy"
+    ]
+  },
+  "nibe-195": {
+    "namn": "Filterduk 195 × 196 mm",
+    "typ": "duk",
+    "bredd": 195,
+    "hojd": 196,
+    "delar": [
+      { "plats": "Frånluft", "matt": "195 × 196 mm", "klass": "Grov 65 %" }
+    ],
+    "ersatter": null,
+    "tillverkarensRad": "Påminnelse var 3:e månad, byte minst 1 gång/år (F470-manual)",
+    "pris": null,
+    "status": "delvis",
+    "kommentar": "Klass och intervall ur NIBE F470-manual. Mått från återförsäljare. NIBE-art.nr saknas.",
+    "kallor": [
+      "https://assetstore.nibe.se/hcms/v2.3/entity/document/894216/storage/ODk0MjE2LzAvbWFzdGVy",
+      "https://cleanfilter.eu/nibe-f110-f130-f135-f470-4xg4-filter-set-multipack"
+    ]
+  },
+  "ivt-480": {
+    "namn": "Filter 480 × 165 × 13 mm",
+    "typ": "matta",
+    "bredd": 480,
+    "hojd": 165,
+    "delar": [
+      { "plats": "Frånluft", "matt": "480 × 165 × 13 mm", "klass": null }
+    ],
+    "ersatter": null,
+    "tillverkarensRad": null,
+    "pris": null,
+    "status": "ska-verifieras",
+    "kommentar": "Bara återförsäljare. Originalets art.nr skiljer sig mellan källor och filterklass saknas. Fråga Bosch.",
+    "kallor": [
+      "https://jsenergi.com/reservdelar/ivt-reservdelar-tillbehor/ivt-reservdelar-per-pump/ivt-590/4-pack-js-original-ivt-bosch-filter-165x480x13-ivt-490-495-590-595-695-vent-202-302-mfl-83473",
+      "https://vpfilter.se/products/1-pack-filter-till-bosch-ehp-bosch-3800i-ivt-490-ivt-vent-etc"
+    ]
+  },
+  "systemair-vtr300": {
+    "namn": "Filtersats SAVE VTR 300/B",
+    "typ": "kompakt",
+    "bredd": 395,
+    "hojd": 147,
+    "delar": [
+      { "plats": "Tilluft", "matt": "ca 395 × 147 × 70 mm", "klass": "F7 / ePM1 60 %" },
+      { "plats": "Frånluft", "matt": "ca 397 × 144 × 70 mm", "klass": "M5 / ePM10 50 %" }
+    ],
+    "ersatter": "Systemair 246659 (PF VTR 300 STD kit)",
+    "tillverkarensRad": null,
+    "pris": null,
+    "status": "delvis",
+    "kommentar": "Tillverkarens art.nr. Måtten skiljer ca ±10 mm mellan källor. Använd Systemairs produktblad.",
+    "kallor": [
+      "https://ventilation.se/sv/products/ventilationsfilter-systemair-vtr-300-kassett-orginal",
+      "https://systemairhome.se/PF-VTR-300-OPT-kit/317696"
+    ]
+  },
+  "flexit-s4": {
+    "namn": "Filtersats Nordic S4",
+    "typ": "kompakt",
+    "bredd": 365,
+    "hojd": 247,
+    "delar": [
+      { "plats": "Tilluft", "matt": "365 × 247 × 31 mm", "klass": "ePM1 55 % (F7)" },
+      { "plats": "Frånluft", "matt": "365 × 247 × 31 mm", "klass": "ePM1 55 % (F7)" }
+    ],
+    "ersatter": "Flexit 116177",
+    "tillverkarensRad": null,
+    "pris": null,
+    "status": "verifierad",
+    "kommentar": "Verifierad hos Flexit.",
+    "kallor": [
+      "https://p.flexit.no/produkter/ventilasjonsaggregat_bolig/filter/filtersett_nordic_s4/"
+    ]
+  },
+  "flexit-cl": {
+    "namn": "Filtersats Nordic CL",
+    "typ": "kompakt",
+    "bredd": 290,
+    "hojd": 230,
+    "delar": [
+      { "plats": "Tilluft", "matt": "290 × 230 × 48 mm", "klass": "ePM1 55 % (F7)" },
+      { "plats": "Frånluft", "matt": "290 × 230 × 48 mm", "klass": "ePM1 55 % (F7)" }
+    ],
+    "ersatter": "Flexit 117746",
+    "tillverkarensRad": null,
+    "pris": null,
+    "status": "delvis",
+    "kommentar": "Återförsäljare, EAN från Flexit.",
+    "kallor": [
+      "https://www.bauhaus.se/filter-flexit-nordic-cl-2-3-4"
+    ]
+  },
+  "heru-s": {
+    "namn": "Påsfilter HERU S",
+    "typ": "pase",
+    "fickor": 2,
+    "bredd": 365,
+    "hojd": 195,
+    "delar": [
+      { "plats": "Tilluft", "matt": "365 × 195 × 265 mm, 2 fickor", "klass": "ePM1 65 % (F7)" },
+      { "plats": "Frånluft", "matt": "365 × 195 × 265 mm, 2 fickor", "klass": "ePM1 65 % (F7)" }
+    ],
+    "ersatter": "Östberg 6000211 (sats)",
+    "tillverkarensRad": null,
+    "pris": null,
+    "status": "delvis",
+    "kommentar": "Proffshandel/grossist.",
+    "kallor": [
+      "https://www.proffsmagasinet.se/vvs-inomhusklimat/ventilation/filter/filterlador-filter/ostberg-6000211-filtersats-for-heru-507590100-s-3055631"
+    ]
+  },
+  "heru-nextgen": {
+    "namn": "Påsfilter HERU NextGen",
+    "typ": "pase",
+    "fickor": 3,
+    "bredd": 380,
+    "hojd": 198,
+    "delar": [
+      { "plats": "Tilluft", "matt": "198 × 380 × 250 mm, 3 fickor", "klass": "ePM1 65 % (F7)" },
+      { "plats": "Frånluft", "matt": "198 × 380 × 250 mm, 3 fickor", "klass": "ePM1 65 % (F7)" }
+    ],
+    "ersatter": "Östberg 6000282, EAN 7331445026090",
+    "tillverkarensRad": null,
+    "pris": null,
+    "status": "verifierad",
+    "kommentar": "Verifierad: grossist (Ahlsell).",
+    "kallor": [
+      "https://www.ahlsell.se/products/ventilation/filter/filter-bostadsaggregat/filter-bostad-ostberg/6611665/"
+    ]
+  },
+  "swegon-casa-w": {
+    "namn": "Filtersats CASA W3/W4",
+    "typ": "kompakt",
+    "bredd": 350,
+    "hojd": 195,
+    "delar": [
+      { "plats": "Tilluft", "matt": "ca 350 × 195 × 24 mm + förfilter", "klass": "ePM1 50 % (F7)" },
+      { "plats": "Frånluft", "matt": "ca 355 × 215 mm", "klass": "ISO Coarse (G3)" }
+    ],
+    "ersatter": "Swegon W304F",
+    "tillverkarensRad": null,
+    "pris": null,
+    "status": "ska-verifieras",
+    "kommentar": "Återförsäljare. Satsens innehåll skiljer sig mellan källor. Verifiera med Swegon.",
+    "kallor": [
+      "https://www.ventilationsshopen.se/se/filterset-swegon-casa-w3-w4"
+    ]
+  }
+}

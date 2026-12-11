@@ -1,0 +1,12 @@
+{
+  "namn": "Filterpasset",
+  "bas": "/filterpasset/",
+  "testlage": true,
+  "doljForSokmotorer": true,
+  "foretag": "Ilma group",
+  "orgnr": "",
+  "epost": "",
+  "adress": "",
+  "forstaLeveransVecka": "",
+  "dagarForeDragning": 7
+}
