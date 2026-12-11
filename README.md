@@ -3,7 +3,7 @@
 Webbplats för filterabonnemang till frånluftsvärmepumpar och FTX-aggregat. Drivs av Ilma group.
 
 **Status:** testversion. Sajten är dold för sökmotorer, och betalning, SMS och e-post är simulerade.
-**Adress:** https://almirbabovic-bit.github.io/filterpasset/
+**Adress:** https://almirbabovic-bit.github.io/Filterpasset/
 
 ## Så ändrar du innehåll
 
