@@ -77,12 +77,13 @@
       { "plats": "Frånluft", "matt": "480 × 165 × 13 mm", "klass": null }
     ],
     "ersatter": null,
-    "tillverkarensRad": null,
+    "tillverkarensRad": "Rengör varannan månad. Inget bytesintervall anges (Boschs manual för Compress 3800i EW)",
     "pris": null,
     "testpris": 499,
     "status": "ska-verifieras",
-    "kommentar": "Bara återförsäljare. Originalets art.nr skiljer sig mellan källor och filterklass saknas. Fråga Bosch.",
+    "kommentar": "Bara återförsäljare. Originalets art.nr skiljer sig mellan källor och filterklass saknas. Fråga Bosch. OBS: Boschs manual säger att filtret ska sköljas, inte bytas.",
     "kallor": [
+      "https://ecom-api.comfort.se/globalassets/DOS_765_6244526.pdf",
       "https://jsenergi.com/reservdelar/ivt-reservdelar-tillbehor/ivt-reservdelar-per-pump/ivt-590/4-pack-js-original-ivt-bosch-filter-165x480x13-ivt-490-495-590-595-695-vent-202-302-mfl-83473",
       "https://vpfilter.se/products/1-pack-filter-till-bosch-ehp-bosch-3800i-ivt-490-ivt-vent-etc"
     ]
@@ -97,12 +98,14 @@
       { "plats": "Frånluft", "matt": "ca 397 × 144 × 70 mm", "klass": "M5 / ePM10 50 %" }
     ],
     "ersatter": "Systemair 246659 (PF VTR 300 STD kit)",
-    "tillverkarensRad": null,
+    "tillverkarensRad": "Var 6:e, 9:e, 12:e eller 15:e månad, fabriksinställt på 12 (manual SAVE VTR 300/B)",
+    "erbjudande": { "forvalt": 12 },
     "pris": null,
     "testpris": 449,
     "status": "delvis",
-    "kommentar": "Tillverkarens art.nr. Måtten skiljer ca ±10 mm mellan källor. Använd Systemairs produktblad.",
+    "kommentar": "Tillverkarens art.nr. Måtten skiljer ca ±10 mm mellan källor. Använd Systemairs produktblad. Manualen från 2016 anger F7 till tilluft och G3 till frånluft från fabrik.",
     "kallor": [
+      "https://climstore.ru/upload/iblock/c0e/c0ea0df4df4b0a63255c2f254d3262b0.pdf",
       "https://ventilation.se/sv/products/ventilationsfilter-systemair-vtr-300-kassett-orginal",
       "https://systemairhome.se/PF-VTR-300-OPT-kit/317696"
     ]
@@ -136,12 +139,13 @@
       { "plats": "Frånluft", "matt": "290 × 230 × 48 mm", "klass": "ePM1 55 % (F7)" }
     ],
     "ersatter": "Flexit 117746",
-    "tillverkarensRad": null,
+    "tillverkarensRad": "Ett filter håller vanligtvis 6, i vissa fall 12 månader (Flexits filteranvisning)",
     "pris": null,
     "testpris": 549,
     "status": "delvis",
     "kommentar": "Återförsäljare, EAN från Flexit.",
     "kallor": [
+      "https://media.bluestonepim.com/9056b428-dfaf-419e-92db-cd75e7ff9831/ca2d4349-668c-43e4-bb06-a27ff6fe116a/Nxnq4owzBl6ZxBtclJBglhQwC/06JH4g0NQkURS7SQ9C2iqgRrp.pdf",
       "https://www.bauhaus.se/filter-flexit-nordic-cl-2-3-4"
     ]
   },
@@ -195,12 +199,13 @@
       { "plats": "Frånluft", "matt": "ca 355 × 215 mm", "klass": "ISO Coarse (G3)" }
     ],
     "ersatter": "Swegon W304F",
-    "tillverkarensRad": null,
+    "tillverkarensRad": "Minst var 6:e månad (Swegons filterguide)",
     "pris": null,
     "testpris": 449,
     "status": "ska-verifieras",
     "kommentar": "Återförsäljare. Satsens innehåll skiljer sig mellan källor. Verifiera med Swegon.",
     "kallor": [
+      "https://serviceportal.swegon.com/fi//docs/FS_GUIDE",
       "https://www.ventilationsshopen.se/se/filterset-swegon-casa-w3-w4"
     ]
   }

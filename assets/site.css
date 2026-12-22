@@ -385,3 +385,16 @@ legend{font:600 20px/1.2 var(--rub);letter-spacing:-.015em;margin-bottom:12px;pa
 
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.hdr,.ftr,.ck,.tp,.tp-btn,.klist,.proto{display:none!important}}
+
+/* ---- Längre texter: villkor och policyer ---- */
+[data-page=info] .text h2{font-size:clamp(23px,2.1vw,28px);letter-spacing:-.02em;margin:1.7em 0 .45em}
+.punkt{list-style:disc;padding-left:22px;margin:0 0 1em;max-width:62ch}
+.punkt li{padding:3px 0}
+.utkast{margin-bottom:20px}
+[data-page=info] .tab{font-size:16px;min-width:640px}
+[data-page=info] .tw{margin-bottom:20px;max-width:none}
+[data-page=info] .wrap.text{max-width:calc(860px + 2*var(--sida))}
+.kop-n{text-align:center;margin:14px 0 0;font-weight:600}
+@media(max-width:700px){[data-page=info] .tab{min-width:0;display:block}[data-page=info] .tab thead{display:none}
+[data-page=info] .tab :is(tbody,tr,th,td){display:block}[data-page=info] .tab tr{border-top:1px solid var(--linje);padding:14px 0}
+[data-page=info] .tab :is(tbody th,td){border:0;padding:2px 0}[data-page=info] .tab td::before{content:attr(data-r) ": ";color:var(--text2)}}

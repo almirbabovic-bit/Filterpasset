@@ -51,6 +51,16 @@ I `site.config.json`:
 
 Sätt båda till `false` först när sajten ska lanseras.
 
+## Koppla Mina sidor till Stripe
+
+1. I Stripe: öppna inställningarna för kundportalen och klicka på **Activate link**.
+2. Slå på uppsägning, byte av kort, leveransadress, byte av intervall och paus.
+3. Klistra in länken som `"stripePortal"` i `site.config.json`. Då ersätts testversionen av Mina sidor av en inloggning hos Stripe.
+
+Att tänka på:
+- Första leveransen ligger som provperiod i Stripe. Ändrar kunden något under den tiden avslutas provperioden och kortet dras direkt, om inte `trial_update_behavior` ställs om så att provperioden behålls. Testa det först.
+- Kunden kan pausa först när provperioden är slut, och en gång per tolv månader.
+
 ## Bygga lokalt (valfritt)
 
 ```
@@ -74,5 +84,8 @@ Versionen före omgörningen 22 december 2026 finns i historiken som commit `691
 - [ ] Villkor, integritetspolicy och cookieförteckning granskade av jurist.
 - [ ] Formulering på beställningsknappen och ångerfunktionen kontrollerade mot distansavtalslagen.
 - [ ] Egna foton på filter och typskyltar, eller bilder med tillstånd. Filterbilderna är 3D-bilder.
+- [ ] **Byt webbhotell.** GitHub Pages får inte användas för e-handel. Koppla repot till ett annat webbhotell.
+- [ ] Företagsuppgifter i `site.config.json`: org.nr, e-post, adress, eventuellt telefon.
+- [ ] Välj leverantörer (frakt, SMS, e-post, webbhotell, bokföring), skriv biträdesavtal och fyll i dem i integritetspolicyn.
 - [ ] Namn och domän. Byt `bas` i `site.config.json` till `/` vid egen domän.
 - [ ] SMS- och e-postleverantör.

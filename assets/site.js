@@ -23,7 +23,8 @@ const lugn = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY = 'filterpasset-v2';
 let S = { events: [], orders: [], watches: [], consent: null, notes: false, sel: null, ad: '', src: 'direkt' };
 try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+// I skarp version sparas bara det nödvändiga: valt filter och cookieval. Annonskällan kräver samtycke.
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(TEST ? S : { consent: S.consent, sel: S.sel, ...(S.consent && S.consent.mark ? { src: S.src } : {}) })); } catch (e) {} };
 const log = (name, data) => { S.events.push({ t: Date.now(), name, data: data || '' }); if (S.events.length > 300) S.events.shift(); save(); renderPanel(); };
 const say = t => { const l = $('#live'); if (!l) return; l.textContent = ''; setTimeout(() => { l.textContent = t; }, 50); };
 const focusH1 = el => { const h = el.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } };
@@ -203,7 +204,7 @@ if (kas) {
 <fieldset><legend>Leveransadress</legend>${fld('nm')}${fld('ad')}<div class="two">${fld('pn')}${fld('ort')}</div></fieldset>
 <fieldset><legend>Kort</legend><div class="stripe"><b>Här visas Stripes kortfält</b>I testversionen sparas inget kort. I den skarpa versionen hamnar kortuppgifterna hos Stripe, aldrig hos oss.</div></fieldset>
 <div class="avtal"><p><b>Det här beställer du:</b> ${esc(f.namn)} till ${esc(label(m))}. ${pris(m)} dras när vi skickar, vecka ${vecka}.${abo ? ` Sedan samma pris ${IV[S.sel.interval]}, tills du säger upp. Ingen bindningstid.` : ' Inget mer dras efter det.'}</p>
-<p>Du har 14 dagars ångerrätt från att du fått paketet. Genom att beställa godkänner du <a href="${B}villkor/">villkoren</a>.</p></div>
+<p>Du har 14 dagars ångerrätt från att du fått paketet. Du ångrar dig med <a href="${B}angra-kop/">ångerfunktionen</a>, som finns längst ner på alla sidor. Genom att beställa godkänner du <a href="${B}villkor/">villkoren</a>.</p></div>
 <button class="btn bred" type="submit">Beställ med betalningsskyldighet</button>
 </form>
 ${TEST ? `<div class="note"><b>Kassan är en sida i stället för två:</b> sammanfattning och betalning låg på var sin sida med samma uppgifter. Nu står pris, dragning och bindningstid precis intill knappen, vilket distansavtalslagen kräver. Kräver att Stripe bäddas in på sidan (Embedded Checkout eller Payment Element) och samma serverfunktion som tidigare. <b>Att kontrollera med jurist:</b> knappens formulering och informationen intill. Fält med <code>autocomplete</code> följer WCAG 1.3.5, felsammanfattning och fel vid fälten 3.3.1 och 3.3.3.</div>` : ''}

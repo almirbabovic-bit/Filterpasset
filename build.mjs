@@ -130,12 +130,12 @@ ${body}
 </ul><ul>
 <li><a href="${B}angra-kop/">Ångra köp här</a></li><li><a href="${B}mina-abonnemang/">Säg upp abonnemang</a></li><li><a href="${B}villkor/">Villkor</a></li>
 </ul><ul>
-<li><a href="${B}integritet/">Integritet</a></li><li><a href="${B}cookies/">Cookies</a></li>
+<li><a href="${B}integritet/">Integritet</a></li><li><a href="${B}cookies/">Cookieinställningar</a></li>
 </ul></nav>
 </div></footer>
 <div class="ck" id="ck" role="region" aria-labelledby="ck-h" hidden>
 <div><h2 id="ck-h">Får vi mäta besöket?</h2>
-<p>Statistik och annonsmätning, bara om du säger ja. <a href="${B}cookies/">Läs mer</a></p></div>
+<p>Statistik och annonsmätning, bara om du säger ja. Ändra dig när du vill under <a href="${B}cookies/">Cookieinställningar</a>.</p></div>
 <div id="ck-custom" hidden>
 <label><input type="checkbox" checked disabled> Nödvändiga (alltid på)</label>
 <label><input type="checkbox" id="ck-stat"> Statistik</label>
@@ -175,9 +175,9 @@ const modellista = `<div class="mlista">${['ftx', 'franluft'].map(t => `<section
 const spann = t => { const l = [...new Set(MODELLER.filter(m => m.typ === t && !FILTER[m.filter].erbjudande).map(m => prisTal(FILTER[m.filter])).filter(Boolean))].sort((a, b) => a - b); if (!l.length) return `${ph('pris')} kr`; const test = MODELLER.some(m => m.typ === t && arTest(FILTER[m.filter])); return `<span class="pr${test ? ' test' : ''}">${l.length > 1 ? `${l[0]}–${l.at(-1)}` : l[0]} kr</span>`; };
 const FRAGOR = {
   dras: ['När dras pengarna?', `<p>När paketet skickas, aldrig tidigare. När du beställer sparas bara ditt kort. Har du abonnemang får du e-post ${cfg.dagarForeDragning} dagar före varje dragning, så att du hinner hoppa över eller säga upp.</p>`],
-  original: ['Är det originalfilter?', `<p>Nej. Det är kompatibla filter från ${ph('leverantör')}, gjorda efter samma mått som originalet. Kräver tillverkaren originalfilter står det på modellens sida.</p>`],
-  garanti: ['Påverkar ett kompatibelt filter garantin på aggregatet?', `<p>${ph('svaret ska utredas med tillverkare och jurist före lansering')}</p>`],
-  fel: ['Vad händer om filtret inte passar?', `<p>Hör av dig, så skickar vi rätt filter eller betalar tillbaka. ${ph('villkor och returfrakt fastställs')}</p>`],
+  original: ['Är det originalfilter?', `<p>Nej. Det är kompatibla filter, gjorda efter samma mått som originalet. Vet vi att tillverkaren kräver originalfilter står det på modellens sida.</p>`],
+  garanti: ['Påverkar ett kompatibelt filter garantin på aggregatet?', `<p>Det kan det göra. Vissa tillverkare kräver filter ur det egna sortimentet för att garantin ska gälla. Har du garanti kvar, läs villkoren innan du byter till ett kompatibelt filter. Det vi vet om din modell står på modellens sida.</p>`],
+  fel: ['Vad händer om filtret inte passar?', `<p>Hör av dig. Passar filtret inte modellen du valde är det vårt fel: vi skickar rätt filter eller betalar tillbaka, och vi står för returfrakten. Råkade du välja fel modell kan du ångra köpet inom 14 dagar.</p>`],
   ofta: ['Hur ofta behöver jag byta?', `<p>Det beror på huset, läget och filtret. Finns det ett råd från tillverkaren står det på din modells sida. Du väljer själv hur ofta vi skickar och kan ändra när du vill.</p>`],
   sagupp: ['Hur säger jag upp?', `<p>På <a href="${B}mina-abonnemang/">Mina sidor</a>. Uppsägningen gäller direkt och inga fler dragningar görs.</p>`],
   angra: ['Hur ångrar jag ett köp?', `<p>Inom 14 dagar från att du fått paketet. Använd <a href="${B}angra-kop/">ångerfunktionen</a>, så får du en bekräftelse direkt.</p>`]
@@ -283,7 +283,7 @@ for (const m of MODELLER) {
 <p class="pdp-i">${esc(F.namn)}. ${stor(innehall)}.</p>
 </div>
 <figure class="pdp-b"><div class="duk">${bild(m.filter, { ivrig: true })}<div class="matt">${mattlinjer(m.filter)}</div></div>
-<figcaption>3D-bild ritad efter måtten i mm. Färg och ram kan skilja sig. ${ph('ersätts med foto på riktigt filter')}</figcaption></figure>
+<figcaption>3D-bild ritad efter måtten i mm. Färg och ram kan skilja sig.</figcaption></figure>
 <form class="kop" id="plan-form" data-model="${m.id}" novalidate>
 <p class="kop-p"><span class="stort">${pris(F)}</span> <span>per ${esc(e.enhet)}${cfg.fraktIngar ? ', frakt och moms ingår' : ' inkl. moms'}</span></p>
 <fieldset><legend>Hur vill du köpa?</legend>
@@ -295,10 +295,10 @@ for (const m of MODELLER) {
 </div></fieldset>
 <dl class="nar" id="nar"><div><dt>Idag</dt><dd>0 kr</dd></div><div><dt>När vi skickar, vecka ${vecka}</dt><dd>${pris(F)}</dd></div><div id="nar-s" hidden><dt>Sedan <span id="nar-iv"></span></dt><dd>${pris(F)}</dd></div></dl>
 <button class="btn bred" type="submit">Till kassan</button>
-<p class="kop-f">Fel filter? Vi skickar rätt eller betalar tillbaka.</p>
+${m.notis ? `<p class="kop-n"><a href="#notis">Läs det här innan du köper</a></p>` : ''}<p class="kop-f">Fel filter? Vi skickar rätt eller betalar tillbaka.</p>
 </form>
 </div></section>
-${m.notis ? `<div class="wrap"><p class="notis"><b>Bra att veta om ${esc(label(m))}</b> ${esc(m.notis)}</p></div>` : ''}
+${m.notis ? `<div class="wrap"><p class="notis" id="notis"><b>Bra att veta om ${esc(label(m))}</b> ${esc(m.notis)}</p></div>` : ''}
 <div class="wrap">${note(`<b>Datastatus:</b> <span class="status ${F.status}">${STATUS[F.status]}</span> ${esc(F.kommentar)} Källor (interna): ${F.kallor.map((u, i) => `<a href="${esc(u)}">källa ${i + 1}</a>`).join(', ')}.<br><b>Köpvalet först:</b> på mobil låg det tidigare 1 400 px ner, efter tabell och bilder. Nu syns bild, pris och val först och fakta efteråt. <b>Inget förval av abonnemang:</b> ett förval skulle snedvrida andelen du mäter. Intervallet visas först när det är relevant (progressiv visning, NN/g).`)}</div>
 <section class="band koll"><div class="wrap">
 <div class="koll-h"><h2>Jämför med ditt gamla filter</h2><p>Mät det gamla filtret utvändigt, eller läs på kanten. Några millimeters skillnad är normalt.</p></div>
@@ -339,21 +339,63 @@ const dyn = (path, page, title, id, opt = {}) => write(`${path}index.html`, layo
 dyn('kassa/', 'kassa', 'Kassa', 'kassa-body', { kort: true, bred: true });
 dyn('tack/', 'tack', 'Tack för din beställning', 'tack-body', { bred: true });
 dyn('angra-kop/', 'angra', 'Ångra köp', 'angra-body');
-dyn('mina-abonnemang/', 'mina', 'Mina sidor', 'mina-body', { bred: true });
+if (cfg.stripePortal) write('mina-abonnemang/index.html', layout({ path: 'mina-abonnemang/', page: 'mina-stripe', title: 'Mina sidor', body: `<section class="band topp"><div class="wrap text"><h1>Mina sidor</h1><p class="lead">Skriv e-postadressen du beställde med, så får du en länk att logga in med.</p><p><a class="btn" href="${esc(cfg.stripePortal)}">Logga in hos Stripe</a></p><h2>Där kan du</h2><ul class="punkt"><li>säga upp eller pausa abonnemanget</li><li>ändra hur ofta filtren kommer</li><li>byta kort och leveransadress</li><li>hämta kvitton</li></ul><p>Vill du ångra ett köp? Använd <a href="${B}angra-kop/">ångerfunktionen</a>.</p></div></section>` }));
+else dyn('mina-abonnemang/', 'mina', 'Mina sidor', 'mina-body', { bred: true });
 dyn('saknas-modell/', 'saknas', 'Saknas din modell?', 'saknas-body');
 
 // ---------- Info ----------
 const info = (path, title, body, page = 'info') => write(`${path}index.html`, layout({ path, page, title, body: `<section class="band topp"><div class="wrap text"><h1>${esc(title)}</h1>${body}</div></section>` }));
 info('fragor/', 'Frågor och svar', `${fragor(Object.keys(FRAGOR))}<p class="efter">Hittade du inte svaret? <a href="${B}kontakt/">Kontakta oss</a></p>
 ${note('<b>Att kontrollera:</b> garantifrågan är den största osäkerheten med kompatibla filter. Svara inte innan det är utrett.')}`, 'fragor');
-info('villkor/', 'Köp- och abonnemangsvillkor', `<p>${ph('villkoren skrivs eller granskas av jurist före lansering')}</p>
-${note('<b>Måste finnas:</b> säljarens namn, org.nr och kontaktuppgifter, pris per leverans inkl. moms och frakt, leveransfönster för första leveransen, hur och när kortet dras, abonnemangets löptid och uppsägning, ångerrätt 14 dagar, ångerfunktionen och standardformulär, reklamation, villkor för fel filter, personuppgifter.')}`);
-info('integritet/', 'Integritetspolicy', `<p>${ph('integritetspolicy')}</p>
-${note('<b>Måste finnas:</b> personuppgiftsansvarig, vilka uppgifter (namn, adress, e-post, mobil, modell), ändamål och rättslig grund (avtal för leverans och påminnelse-SMS, samtycke för marknadsföring), biträden (Stripe, SMS-leverantör, e-post, hosting), överföring utanför EU, lagringstid, dina rättigheter, klagomål till IMY.')}`);
-info('cookies/', 'Cookies', `<p>Sajten behöver komma ihåg din beställning för att fungera. Statistik och annonsmätning används bara om du säger ja.</p>
-<p><button class="btn sek" type="button" data-open-ck>Ändra mina val</button></p>
-${note('<b>Att kontrollera:</b> lista varje cookie med syfte och lagringstid. Annonspixlar från Google och Meta får bara laddas efter samtycke.')}`);
-info('kontakt/', 'Kontakt', `<p>${esc(cfg.namn)} drivs av ${esc(cfg.foretag)}, org.nr ${val(cfg.orgnr, 'org.nr')}.</p><p>E-post: ${val(cfg.epost, 'e-postadress')}<br>Adress: ${val(cfg.adress, 'postadress')}</p>
+const utkast = TEST ? `<p class="utkast">${ph('utkast 22 december 2026, granskas innan lansering')}</p>` : '';
+const kontakt = `E-post: ${val(cfg.epost, 'e-postadress')}<br>${cfg.telefon ? `Telefon: ${esc(cfg.telefon)}<br>` : ''}Adress: ${val(cfg.adress, 'postadress')}`;
+const rader = l => `<div class="tw"><table class="tab"><thead><tr>${l[0].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${l.slice(1).map(x => `<tr><th scope="row">${x[0]}</th>${x.slice(1).map((y, i) => `<td data-r="${l[0][i + 1]}">${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+info('villkor/', 'Köp- och abonnemangsvillkor', `${utkast}
+<h2>Vi som säljer</h2><p>${esc(cfg.namn)} drivs av ${esc(cfg.foretag)}, org.nr ${val(cfg.orgnr, 'org.nr')}.<br>${kontakt}</p><p>Villkoren gäller när du som privatperson i Sverige köper filter på den här sajten.</p>
+<h2>Beställning och pris</h2><p>Köpet är bindande när du har klickat på beställningsknappen och vi har skickat en bekräftelse till din e-post. Priset gäller per leverans, i svenska kronor${cfg.fraktIngar ? ' med moms och frakt inräknat' : ' inklusive moms. Frakten visas i kassan'}.</p>
+<h2>När pengarna dras</h2><p>När du beställer sparas ditt kort hos vår betalpartner Stripe. Ingenting dras den dagen. Vi drar priset för en leverans när vi skickar paketet. Går dragningen inte igenom hör vi av oss, och vi skickar inget förrän betalningen är klar.</p>
+<h2>Leverans</h2><p>Första leveransen skickas vecka ${vecka}. Blir vi försenade får du besked på e-post och kan avbryta köpet utan kostnad.</p>
+<h2>Abonnemang</h2><ul class="punkt"><li>Abonnemanget löper tills du säger upp det. Det finns ingen bindningstid.</li><li>Du får e-post ${cfg.dagarForeDragning} dagar före varje dragning.</li><li>Du ändrar, hoppar över eller säger upp på <a href="${B}mina-abonnemang/">Mina sidor</a>. Uppsägningen gäller direkt, men ett paket som redan har skickats betalar du för.</li><li>Höjer vi priset får du besked på e-post minst ${ph('antal, till exempel 30')} dagar innan det nya priset börjar gälla, så att du hinner säga upp.</li></ul>
+<h2 id="anger">Ångerrätt</h2><p>Du har 14 dagars ångerrätt. Tiden räknas från dagen efter att du fått paketet, och du behöver inte ange någon anledning. Du kan också ångra dig innan paketet har kommit.</p><p>Enklast är att använda <a href="${B}angra-kop/">ångerfunktionen</a>, som finns längst ner på alla sidor. Du kan även mejla oss eller använda ${ph('länk till Konsumentverkets ångerblankett')}.</p><p>Skicka tillbaka filtren inom 14 dagar från att du ångrat dig. ${ph('vem betalar returfrakten vid ånger?')} Vi betalar tillbaka inom 14 dagar, men får vänta tills filtren har kommit eller du visat att du skickat dem. Har du använt filtret kan vi dra av för att det har minskat i värde.</p>
+<h2>Fel filter och reklamation</h2><p>Passar filtret inte modellen du valde, eller är det något annat fel på det, hör av dig så snart du kan. Vi skickar ett nytt eller betalar tillbaka och står för returfrakten. Du har rätt att reklamera i tre år.</p>
+<h2>Kompatibla filter</h2><p>Våra filter är inte tillverkarens original. Vissa tillverkare kräver filter ur det egna sortimentet för att garantin på aggregatet ska gälla. Vet vi det står det på modellens sida, men kontrollera alltid dina egna garantivillkor.</p>
+<h2>Om vi inte kommer överens</h2><p>Du kan få tvisten prövad av Allmänna reklamationsnämnden, <a href="https://www.arn.se">arn.se</a>.</p>
+<h2>Personuppgifter</h2><p>Så här <a href="${B}integritet/">hanterar vi dina uppgifter</a>.</p>
+${note('<b>Fråga juristen särskilt om:</b> ångerfristen vid återkommande leveranser, avdrag för använt filter, om "beställ med betalningsskyldighet" räcker när 0 kr dras vid köpet, och leveranstid längre än 30 dagar vid förbeställning.')}`);
+
+info('integritet/', 'Så hanterar vi dina uppgifter', `${utkast}
+<p class="lead">Vi samlar in det som behövs för att skicka rätt filter till dig, och inget mer. Vi säljer aldrig dina uppgifter.</p>
+<h2>Vem ansvarar</h2><p>${esc(cfg.foretag)}, org.nr ${val(cfg.orgnr, 'org.nr')}, är personuppgiftsansvarig.<br>${kontakt}</p>
+<h2>Vad vi sparar och varför</h2>
+${rader([['Uppgifter', 'Varför', 'Rättslig grund', 'Hur länge'],
+  ['Namn, adress, e-post, mobilnummer och modell', 'Skicka filter och bekräftelser', 'Avtalet med dig', 'Tre år efter sista leveransen, så länge du kan reklamera'],
+  ['Mobilnummer och modell', 'SMS när det är dags att byta eller titta till filtret', 'Avtalet med dig', 'Tills abonnemanget är avslutat'],
+  ['Betalningar och de fyra sista siffrorna i kortnumret', 'Ta betalt och betala tillbaka', 'Avtalet med dig', 'Se bokföring'],
+  ['Kvitton och betalningar', 'Bokföring', 'Bokföringslagen', 'Sju år efter kalenderåret då räkenskapsåret tog slut'],
+  ['Det du skriver till oss', 'Svara och lösa problem', 'Vårt berättigade intresse av att hjälpa dig', ph('antal månader')],
+  ['E-post och modell när du tipsar om en modell', 'Mejla dig när vi har filtret', 'Ditt samtycke', 'Tills vi har mejlat eller du tar tillbaka samtycket'],
+  ['Besök och annonsklick', 'Se vilka annonser som fungerar', 'Ditt samtycke', ph('enligt valt verktyg')]])}
+<p>Kortnumret går direkt till Stripe och når aldrig oss. Utan namn, adress, e-post och mobilnummer kan vi inte leverera.</p>
+<h2>Vilka som får se uppgifterna</h2><ul class="punkt"><li>Stripe, som tar betalt</li><li>${ph('fraktbolag, till exempel PostNord')}, som levererar</li><li>${ph('leverantör av SMS och e-post')}</li><li>${ph('webbhotell')}, som visar sajten</li><li>${ph('bokföringsprogram')}</li><li>Myndigheter, när lagen kräver det</li></ul>
+<h2>Utanför EU</h2><p>${ph('fylls i när leverantörerna är valda: vilka som behandlar uppgifter utanför EU och med vilket skydd')}</p>
+<h2>Dina rättigheter</h2><p>Du kan be om en kopia av dina uppgifter, få dem rättade, raderade eller flyttade, begränsa hur vi använder dem och invända mot behandling som bygger på vårt berättigade intresse. Samtycke tar du tillbaka när du vill. Mejla oss, så svarar vi inom en månad. Uppgifter som bokföringslagen kräver kan vi inte radera i förtid.</p><p>Vi fattar inga automatiserade beslut om dig.</p>
+<p>Tycker du att vi gör fel kan du klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se">imy.se</a>.</p>
+<p>Om cookies kan du läsa under <a href="${B}cookies/">Cookieinställningar</a>.</p>
+${note('<b>Innan lansering:</b> välj leverantörer och skriv personuppgiftsbiträdesavtal med dem. Lagringstiderna är förslag. De ska stämma med vad du faktiskt gör, inte bara stå här.')}`);
+
+info('cookies/', 'Cookieinställningar', `${utkast}
+<p class="lead">Utan ditt ja sparar vi bara det som behövs för att sajten ska fungera.</p>
+<p><button class="btn" type="button" data-open-ck>Ändra mina val</button></p>
+<h2>Det här sparas</h2>
+${rader([['Namn', 'Vad den gör', 'Hur länge', 'Kräver ditt ja'],
+  ['filterpasset-v2', 'Kommer ihåg filtret du valt och ditt cookieval. Ligger i din webbläsare (localStorage) och skickas inte till oss.', 'Tills du rensar webbläsaren', 'Nej'],
+  [ph('Stripes cookies'), 'Säker betalning och skydd mot kortbedrägeri i kassan', ph('enligt Stripe'), 'Nej'],
+  [ph('statistikverktyg'), 'Visar vilka sidor som används', ph('enligt verktyget'), 'Ja'],
+  [ph('Google Ads, Meta'), 'Visar vilka annonser som leder till köp', ph('enligt verktyget'), 'Ja']])}
+<h2>Ta tillbaka ditt ja</h2><p>Klicka på Ändra mina val här ovanför. Du hittar sidan längst ner på hela sajten.</p>
+${note('<b>Just nu finns ingen statistik eller annonsmätning på sajten.</b> Rutan visas för att testa flödet. Skippar du mätning vid lansering behövs ingen cookieruta alls.')}`);
+info('kontakt/', 'Kontakt', `<p>${esc(cfg.namn)} drivs av ${esc(cfg.foretag)}, org.nr ${val(cfg.orgnr, 'org.nr')}.</p><p>${kontakt}</p>
 ${note('<b>Förslag:</b> skriv vem du är, med namn och bild. Villaägare på Byggahus tvekar inför okända filterbutiker, och en person bakom sajten är den billigaste förtroendesignal du har innan det finns omdömen.')}`);
 
 write('404.html', layout({ path: '404', page: 'info', title: 'Sidan finns inte', body: `<section class="band topp"><div class="wrap text"><h1>Sidan finns inte</h1><p>Adressen kan vara fel, eller så har sidan flyttats.</p><p><a class="btn" href="${B}hitta/">Hitta filter</a></p></div></section>` }));
