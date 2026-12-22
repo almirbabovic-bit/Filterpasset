@@ -172,14 +172,25 @@ write('index.html', layout({ path: '', page: 'start', title: 'Filter till värme
 <p class="lead">Ange din modell en gång. Vi skickar filter som passar, med en film som visar bytet och ett SMS när det är dags.</p>
 </div>
 <div class="hc">
+<form class="finder" id="sok-form" role="search" aria-label="Sök filter efter modell" novalidate>
 <div class="combo">
-<label for="sok">Sök din modell</label>
-<input id="sok" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sok-lista" autocomplete="off" placeholder="T.ex. NIBE F750 eller Flexit S4">
-<ul id="sok-lista" role="listbox" aria-label="Modeller" hidden></ul>
-<p class="empty" id="sok-tom" aria-live="polite"></p>
+<label for="sok">Vilken modell har du?</label>
+<div class="sbar">
+<input id="sok" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sok-lista" aria-describedby="sok-tom" autocomplete="off" placeholder="T.ex. NIBE F750 eller Flexit S4">
+<button class="btn" type="submit">Hitta filter</button>
 </div>
+<ul id="sok-lista" role="listbox" aria-label="Modeller" hidden></ul>
+</div>
+<p class="empty" id="sok-tom" aria-live="polite"></p>
+<p class="pop"><span>Till exempel:</span> ${['nibe-f750', 'nibe-f730', 'ivt-490', 'flexit-nordic-s4'].map(id => { const m = MODELLER.find(x => x.id === id); return m ? `<a href="${B}modell/${m.id}/">${esc(label(m))}</a>` : ''; }).join('')}</p>
 <p class="alt">Vet du inte vilken modell du har? <a href="${B}hitta/">Hitta den med bilder</a></p>
-${note('<b>Ett sökfält för båda typerna:</b> många vet inte om de har frånluft eller FTX. Flikar som begränsar sökningen gör att folk tror att modellen saknas (NN/g, "Scoped Search"). Autokomplettering tål delord och stavfel (Baymard).')}
+</form>
+<ul class="assure">
+<li>Passar-garanti</li>
+<li>Ingen bindningstid</li>
+<li>Kortet dras först när filtret skickas</li>
+</ul>
+${note('<b>Ett sökfält för båda typerna:</b> många vet inte om de har frånluft eller FTX. Flikar som begränsar sökningen gör att folk tror att modellen saknas (NN/g, "Scoped Search"). Autokomplettering tål delord och stavfel (Baymard). <b>Synlig sökknapp och klickbara exempel:</b> en knapp visar att fältet är en sökning och exemplen hjälper den som inte minns modellnamnet (NN/g, igenkänning före minne).')}
 </div>
 <div class="pic">${heroSvg}</div>
 </div></div>

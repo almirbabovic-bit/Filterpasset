@@ -62,7 +62,20 @@ if (inp) {
   });
   lst.addEventListener('mousedown', e => e.preventDefault());
   lst.addEventListener('click', e => { const li = e.target.closest('li[data-id]'); if (li) pick(byId(li.dataset.id)); });
-  inp.addEventListener('blur', () => setTimeout(close, 100));
+  let bt; inp.addEventListener('blur', () => { bt = setTimeout(close, 150); });
+  inp.addEventListener('focus', () => clearTimeout(bt));
+  const form = $('#sok-form');
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = inp.value.trim();
+    if (!q) { tom.textContent = 'Skriv namnet på din modell, till exempel NIBE F750.'; inp.focus(); return; }
+    hits = match(q);
+    if (act >= 0 && hits[act]) return pick(hits[act]);
+    if (hits.length === 1 || (hits.length && norm(label(hits[0])) === norm(q))) return pick(hits[0]);
+    if (!hits.length) { inp.dispatchEvent(new Event('input')); inp.focus(); return; }
+    act = -1; lst.hidden = false; inp.setAttribute('aria-expanded', 'true'); draw();
+    tom.textContent = `${hits.length} modeller matchar. Välj din i listan.`; inp.focus(); clearTimeout(bt);
+  });
 }
 
 // ---------- Modellsida: val av plan ----------
