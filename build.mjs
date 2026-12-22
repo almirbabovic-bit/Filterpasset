@@ -55,22 +55,22 @@ function filterSvg(f) {
   let body = '';
   if (f.typ === 'duk' || f.typ === 'matta') {
     const c = f.klippaHorn ? 14 : 0;
-    body = `<path d="M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z" fill="url(#${id})" stroke="#151b24" stroke-width="2"/>`;
-    if (f.typ === 'matta') body += `<path d="M${x} ${y + h}l8 8H${x + w + 8}V${y + 8}l-8 -8" fill="#d9d3bd" stroke="#151b24" stroke-width="1.5"/>`;
+    body = `<path d="M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z" fill="url(#${id})" stroke="#18211e" stroke-width="2"/>`;
+    if (f.typ === 'matta') body += `<path d="M${x} ${y + h}l8 8H${x + w + 8}V${y + 8}l-8 -8" fill="#d9d3bd" stroke="#18211e" stroke-width="1.5"/>`;
   } else if (f.typ === 'pase') {
     const k = f.fickor || 2, pw = w / k;
-    body = `<rect x="${x}" y="${y}" width="${w}" height="16" rx="3" fill="#2442c9"/>` + Array.from({ length: k }, (_, i) => `<path d="M${x + i * pw + 4} ${y + 16}L${x + i * pw + 10} ${y + h}H${x + (i + 1) * pw - 10}L${x + (i + 1) * pw - 4} ${y + 16}Z" fill="url(#${id})" stroke="#151b24" stroke-width="1.8"/>`).join('');
+    body = `<rect x="${x}" y="${y}" width="${w}" height="16" rx="3" fill="#1e5b4f"/>` + Array.from({ length: k }, (_, i) => `<path d="M${x + i * pw + 4} ${y + 16}L${x + i * pw + 10} ${y + h}H${x + (i + 1) * pw - 10}L${x + (i + 1) * pw - 4} ${y + 16}Z" fill="url(#${id})" stroke="#18211e" stroke-width="1.8"/>`).join('');
   } else {
     const d = f.typ === 'kompakt' ? 14 : 0, step = f.typ === 'kompakt' ? 7 : 11;
     let pl = '';
     for (let px = x + 10; px < x + w - 8; px += step) pl += `<line x1="${px}" y1="${y + 10}" x2="${px}" y2="${y + h - 10}" stroke="#c9c2a6" stroke-width="2"/>`;
-    body = (d ? `<path d="M${x} ${y}l${d} -${d}H${x + w + d}V${y + h - d}l-${d} ${d}" fill="#1a33a8" stroke="#151b24" stroke-width="1.5"/>` : '') +
-      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#2442c9" stroke="#151b24" stroke-width="2"/><rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${h - 14}" fill="#f3f0e4"/>${pl}`;
+    body = (d ? `<path d="M${x} ${y}l${d} -${d}H${x + w + d}V${y + h - d}l-${d} ${d}" fill="#174a40" stroke="#18211e" stroke-width="1.5"/>` : '') +
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#1e5b4f" stroke="#18211e" stroke-width="2"/><rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${h - 14}" fill="#f3f0e4"/>${pl}`;
   }
-  return `<svg class="fsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustration: ${esc(f.namn)}"><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f6f2e2"/><circle cx="2" cy="3" r="1.1" fill="#cfc6a3"/><circle cx="6" cy="6" r=".9" fill="#d9d1b2"/></pattern></defs>${body}<g font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="currentColor"><line x1="${x}" y1="${y + h + 18}" x2="${x + w}" y2="${y + h + 18}" stroke="currentColor" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + h + 36}" text-anchor="middle">${f.bredd} mm</text><line x1="${x - 16}" y1="${y}" x2="${x - 16}" y2="${y + h}" stroke="currentColor" stroke-width="1.5"/><text x="${x - 22}" y="${y + h / 2 + 5}" text-anchor="end">${f.hojd}</text></g></svg>`;
+  return `<svg class="fsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustration: ${esc(f.namn)}"><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f6f2e2"/><circle cx="2" cy="3" r="1.1" fill="#cfc6a3"/><circle cx="6" cy="6" r=".9" fill="#d9d1b2"/></pattern></defs>${body}<g font-family="Public Sans,sans-serif" font-size="14" font-weight="600" fill="currentColor"><line x1="${x}" y1="${y + h + 18}" x2="${x + w}" y2="${y + h + 18}" stroke="currentColor" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + h + 36}" text-anchor="middle">${f.bredd} mm</text><line x1="${x - 16}" y1="${y}" x2="${x - 16}" y2="${y + h}" stroke="currentColor" stroke-width="1.5"/><text x="${x - 22}" y="${y + h / 2 + 5}" text-anchor="end">${f.hojd}</text></g></svg>`;
 }
 
-const logoSvg = `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="var(--cobalt)"/><path d="M8 9l3.5 12L15 9l3.5 12L22 9" fill="none" stroke="var(--yellow)" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
+const logoSvg = `<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" fill="var(--cobalt)"/><path d="M8 10l3.5 10L15 10l3.5 10L22 10" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="7" r="3.2" fill="var(--yellow)"/></svg>`;
 
 // ---------- Sidmall ----------
 const NAV = [['hitta/', 'Hitta din modell'], ['fragor/', 'Frågor och svar'], ['mina-abonnemang/', 'Mina abonnemang']];
@@ -84,9 +84,7 @@ function layout({ path, title, desc, page, body }) {
 <meta name="description" content="${esc(desc || 'Filter till frånluftsvärmepumpar och FTX-aggregat, hemskickade när det är dags att byta.')}">
 ${cfg.doljForSokmotorer ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="icon" href="${B}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="${B}assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${B}assets/site.css">
 </head>
 <body data-page="${page}" data-bas="${B}"${TEST ? ' data-test' : ''}>
@@ -119,9 +117,9 @@ ${body}
 <label><input type="checkbox" id="ck-mark"> Annonsmätning</label>
 </div>
 <div class="row">
-<button class="btn" type="button" data-ck="all">Godkänn alla</button>
-<button class="btn" type="button" data-ck="nec">Bara nödvändiga</button>
-<button class="btn ghost" type="button" data-ck="custom" id="ck-cbtn">Anpassa</button>
+<button class="btn ghost" type="button" data-ck="all">Godkänn alla</button>
+<button class="btn ghost" type="button" data-ck="nec">Bara nödvändiga</button>
+<button class="btn link" type="button" data-ck="custom" id="ck-cbtn">Anpassa</button>
 </div>
 </div>
 ${TEST ? `<button class="tp-btn" type="button" id="tp-btn" aria-expanded="false" aria-controls="tp">Testpanel</button>
@@ -149,20 +147,20 @@ ${TEST ? `<button class="tp-btn" type="button" id="tp-btn" aria-expanded="false"
 // ---------- Startsida ----------
 const pleat = []; for (let x = 100; x <= 320; x += 11) pleat.push(`${x},${(x - 100) / 11 % 2 ? 226 : 78}`);
 const heroSvg = `<svg class="unit" viewBox="0 0 420 440" role="img" aria-label="Ett öppet ventilationsaggregat med veckat filter och en gul servicedekal som visar när nästa byte är">
-<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4f2"/></linearGradient></defs>
-<ellipse cx="210" cy="418" rx="170" ry="14" fill="#151b24" opacity=".12"/>
-<rect x="60" y="30" width="300" height="384" rx="14" fill="url(#g1)" stroke="#151b24" stroke-width="3"/>
-<rect x="88" y="62" width="244" height="180" rx="8" fill="#2442c9"/>
+<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f0"/></linearGradient></defs>
+<ellipse cx="210" cy="418" rx="160" ry="12" fill="#18211e" opacity=".07"/>
+<rect x="60" y="30" width="300" height="384" rx="14" fill="url(#g1)" stroke="#18211e" stroke-width="2"/>
+<rect x="88" y="62" width="244" height="180" rx="8" fill="#1e5b4f"/>
 <rect x="100" y="74" width="220" height="156" rx="4" fill="#f3f0e4"/>
-<polyline fill="none" stroke="#c9c2a6" stroke-width="2.4" stroke-linejoin="round" points="${pleat.join(' ')}"/>
-<g stroke="#2442c9" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85">${[0, 1, 2, 3].map(i => `<path d="M14 ${96 + i * 34} q22 -10 44 0 t44 0"/>`).join('')}</g>
-<rect x="88" y="266" width="244" height="12" rx="6" fill="#cfd5e2"/>
-<rect x="88" y="292" width="160" height="12" rx="6" fill="#cfd5e2"/>
-<circle cx="306" cy="330" r="22" fill="#151b24"/><circle cx="306" cy="330" r="8" fill="#6fd39b"/>
+<polyline fill="none" stroke="#c9c2a6" stroke-width="2" stroke-linejoin="round" points="${pleat.join(' ')}"/>
+<g stroke="#1e5b4f" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".45">${[0, 1, 2, 3].map(i => `<path d="M14 ${96 + i * 34} q22 -10 44 0 t44 0"/>`).join('')}</g>
+<rect x="88" y="266" width="244" height="12" rx="6" fill="#dce2df"/>
+<rect x="88" y="292" width="160" height="12" rx="6" fill="#dce2df"/>
+<circle cx="306" cy="330" r="20" fill="#18211e"/><circle cx="306" cy="330" r="7" fill="#7fd6a3"/>
 <g transform="rotate(-6 250 360)">
-<rect x="170" y="322" width="170" height="86" rx="8" fill="#f6c744" stroke="#151b24" stroke-width="2.5"/>
-<text x="186" y="352" font-family="Archivo,sans-serif" font-size="15" font-weight="700" fill="#151b24">Nästa filterbyte</text>
-<text x="186" y="388" font-family="Archivo,sans-serif" font-size="27" font-weight="800" fill="#151b24">om 6 mån</text>
+<rect x="170" y="322" width="170" height="86" rx="8" fill="#f1cf6b" stroke="#18211e" stroke-width="2"/>
+<text x="186" y="352" font-family="Public Sans,sans-serif" font-size="15" font-weight="600" fill="#18211e">Nästa filterbyte</text>
+<text x="186" y="388" font-family="Public Sans,sans-serif" font-size="27" font-weight="700" fill="#18211e">om 6 mån</text>
 </g></svg>`;
 
 const modelList = t => `<div><h3>${t === 'franluft' ? 'Frånluftsvärmepumpar' : 'FTX-aggregat'}</h3><ul>${MODELLER.filter(m => m.typ === t).map(m => `<li><a href="${B}modell/${m.id}/">${esc(label(m))}</a></li>`).join('')}</ul></div>`;
@@ -170,7 +168,7 @@ const modelList = t => `<div><h3>${t === 'franluft' ? 'Frånluftsvärmepumpar' :
 write('index.html', layout({ path: '', page: 'start', title: 'Filter till värmepump och FTX, hemskickat', body: `
 <div class="hero"><div class="wrap">
 <div class="ha">
-<h1>Rätt filter till din värmepump eller FTX, hemskickat när det är dags att byta</h1>
+<h1>Filter till värmepump och FTX, hemskickat när det är dags att byta</h1>
 <p class="lead">Ange din modell en gång. Vi skickar filter som passar, med en film som visar bytet och ett SMS när det är dags.</p>
 </div>
 <div class="hc">
@@ -235,7 +233,7 @@ ${note(`<b>Datastatus:</b> <span class="status ${F.status}">${STATUS[F.status]}<
 <div class="slot" style="aspect-ratio:16/9;margin-top:14px">Foto på ${esc(label(m))} ${ph('eget foto eller med tillverkarens tillstånd')}</div>
 <p style="margin-top:10px;font-size:15.5px"><b>Är det här din?</b> Kontrollera modellnamnet på <a href="${B}typskylt/">typskylten</a>.</p></div>
 </div></div>
-<div class="band"><div class="wrap" style="max-width:860px">
+<div class="band"><div class="wrap narrow">
 <form id="plan-form" data-model="${m.id}" novalidate>
 <fieldset><legend>Hur ofta vill du ha nya filter?</legend>
 <div class="ints">${[3, 6, 12].map(i => `<label class="choice"><input type="radio" name="iv" value="${i}"${i === 6 ? ' checked' : ''}><span class="card"><b>Var ${i}:e månad</b></span></label>`).join('')}</div>
@@ -258,12 +256,12 @@ ${note('<b>Inget förval av abonnemang:</b> ett förval skulle snedvrida andelen
 
 // ---------- Guide och typskylt ----------
 write('hitta/index.html', layout({ path: 'hitta/', page: 'hitta', title: 'Hitta din modell', body: `
-<div class="band"><div class="wrap" style="max-width:860px" id="wiz">
+<div class="band"><div class="wrap narrow" id="wiz">
 <h1>Hitta din modell</h1><p>Guiden kräver JavaScript. Du kan också välja i <a href="${B}#main">listan på startsidan</a>.</p>
 </div></div>` }));
 
 write('typskylt/index.html', layout({ path: 'typskylt/', page: 'typskylt', title: 'Så hittar du typskylten', body: `
-<div class="band"><div class="wrap" style="max-width:860px">
+<div class="band"><div class="wrap narrow">
 <h1>Så hittar du typskylten</h1>
 <p>Typskylten är en etikett på aggregatet med tillverkare, modell och ofta tillverkningsnummer. Med den vet du säkert vilken modell du har.</p>
 <div class="models" style="margin-top:20px">
@@ -276,7 +274,7 @@ ${note('<b>Att kontrollera:</b> tillverkarnas bilder får inte användas utan ti
 </div></div>` }));
 
 // ---------- Köpflödet (fylls av site.js) ----------
-const dyn = (path, page, title, id) => write(`${path}index.html`, layout({ path, page, title, body: `<div class="band"><div class="wrap form" style="max-width:760px" id="${id}"><h1>${esc(title)}</h1><p>Sidan kräver JavaScript.</p></div></div>` }));
+const dyn = (path, page, title, id) => write(`${path}index.html`, layout({ path, page, title, body: `<div class="band"><div class="wrap narrow form" id="${id}"><h1>${esc(title)}</h1><p>Sidan kräver JavaScript.</p></div></div>` }));
 dyn('kassa/', 'kassa', 'Kontrollera din beställning', 'sum-body');
 dyn('tack/', 'tack', 'Tack för din beställning', 'tack-body');
 dyn('angra-kop/', 'angra', 'Ångra köp', 'angra-body');

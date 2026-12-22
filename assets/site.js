@@ -16,7 +16,7 @@ const TEST = document.body.hasAttribute('data-test');
 
 // ---------- Lagring (bara i webbläsaren) ----------
 const KEY = 'filterpasset-v1';
-let S = { events: [], orders: [], watches: [], consent: null, notes: true, sel: null, ad: '', src: 'direkt' };
+let S = { events: [], orders: [], watches: [], consent: null, notes: false, sel: null, ad: '', src: 'direkt' };
 try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const log = (name, data) => { S.events.push({ t: Date.now(), name, data: data || '' }); if (S.events.length > 300) S.events.shift(); save(); renderPanel(); };
@@ -326,10 +326,10 @@ if (TEST) {
   tpb.addEventListener('click', () => { const o = tp.hidden; tp.hidden = !o; tpb.setAttribute('aria-expanded', String(o)); });
   $('#ad').value = S.ad || '';
   $('#ad').addEventListener('input', e => { S.ad = e.target.value; save(); renderPanel(); });
-  $('#notes-sw').checked = S.notes !== false;
+  $('#notes-sw').checked = S.notes === true;
   $('#notes-sw').addEventListener('change', e => { S.notes = e.target.checked; document.body.classList.toggle('hide-notes', !S.notes); save(); });
   $('#reset').addEventListener('click', () => { S = { events: [], orders: [], watches: [], consent: S.consent, notes: S.notes, sel: null, ad: '', src: 'direkt' }; save(); $('#ad').value = ''; renderPanel(); say('Testdata nollställd.'); });
 }
-document.body.classList.toggle('hide-notes', S.notes === false);
+document.body.classList.toggle('hide-notes', S.notes !== true);
 log('sidvisning', location.pathname.replace(B, '/'));
 }
