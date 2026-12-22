@@ -62,7 +62,7 @@ Kräver Node 18 eller senare. Inga paket behöver installeras.
 
 ## Gå tillbaka till en tidigare design
 
-Versionen före omgörningen 22 december 2026 är sparad som taggen `design-v2-2026-12-22`.
+Versionen före omgörningen 22 december 2026 finns i historiken som commit `6917e33`. Återställ genom att be Claude göra det, eller kör `git revert`.
 
 ## Kvar innan lansering
 
