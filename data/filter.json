@@ -1,5 +1,5 @@
 {
-  "_info": "En post per filterartikel. Modeller i modeller.json pekar hit via 'filter'. 'status': verifierad | delvis | ska-verifieras. Fyll i 'pris' (kr inkl. moms per leverans) när grossistpriset är klart. Uppgifterna kommer från researchrapporten 2026-12-10 och ska stämmas av med grossist innan lansering.",
+  "_info": "En post per filterartikel. Modeller i modeller.json pekar hit via 'filter'. 'status': verifierad | delvis | ska-verifieras. 'pris' är det riktiga priset (kr inkl. moms per leverans) och fylls i när grossistpriset är klart. 'testpris' är förslaget från fliken Kalkyl i leverantörsarket och visas bara i testläge, märkt som testpris. 'erbjudande' (valfritt) skriver över standarden i site.config.json. Uppgifterna kommer från researchrapporten 2026-12-10 och ska stämmas av med grossist innan lansering.",
   "nibe-445": {
     "namn": "Filterduk 445 × 196 mm",
     "typ": "duk",
@@ -12,6 +12,7 @@
     "ersatter": "NIBE 225701 (4-pack), RSK 6212596",
     "tillverkarensRad": "Påminnelse var 3:e månad, byte ca 1 gång/år (NIBE F730-manual)",
     "pris": null,
+    "testpris": 299,
     "status": "delvis",
     "kommentar": "NIBE-art.nr och intervall ur manual. Mått och klass från återförsäljare; klassen skiljer sig mellan källor.",
     "kallor": [
@@ -30,12 +31,23 @@
     "ersatter": "NIBE 060233, RSK 6259081",
     "tillverkarensRad": "Byts (rengörs inte) minst 1 gång/år. Påminnelse var 3:e månad.",
     "pris": null,
+    "testpris": 199,
     "status": "verifierad",
     "kommentar": "Verifierad: grossist (Ahlsell) och NIBE-manual.",
     "kallor": [
       "https://www.ahlsell.se/products/varme--sanitet/varme/varmepumpar/franluftsvarmepumpar/6259081-4---filter-s735-4-pack-nibe",
       "https://assetstore.nibe.se/hcms/v2.3/entity/document/876055/storage/ODc2MDU1LzAvbWFzdGVy"
-    ]
+    ],
+    "erbjudande": {
+      "namn": "Filterkassett",
+      "enhet": "filter",
+      "ny": "Nytt",
+      "en": "Ett",
+      "antal": 1,
+      "intervall": [12],
+      "forvalt": 12,
+      "paminnelse": 3
+    }
   },
   "nibe-195": {
     "namn": "Filterduk 195 × 196 mm",
@@ -48,6 +60,7 @@
     "ersatter": null,
     "tillverkarensRad": "Påminnelse var 3:e månad, byte minst 1 gång/år (F470-manual)",
     "pris": null,
+    "testpris": null,
     "status": "delvis",
     "kommentar": "Klass och intervall ur NIBE F470-manual. Mått från återförsäljare. NIBE-art.nr saknas.",
     "kallor": [
@@ -66,6 +79,7 @@
     "ersatter": null,
     "tillverkarensRad": null,
     "pris": null,
+    "testpris": 499,
     "status": "ska-verifieras",
     "kommentar": "Bara återförsäljare. Originalets art.nr skiljer sig mellan källor och filterklass saknas. Fråga Bosch.",
     "kallor": [
@@ -85,6 +99,7 @@
     "ersatter": "Systemair 246659 (PF VTR 300 STD kit)",
     "tillverkarensRad": null,
     "pris": null,
+    "testpris": 449,
     "status": "delvis",
     "kommentar": "Tillverkarens art.nr. Måtten skiljer ca ±10 mm mellan källor. Använd Systemairs produktblad.",
     "kallor": [
@@ -104,6 +119,7 @@
     "ersatter": "Flexit 116177",
     "tillverkarensRad": null,
     "pris": null,
+    "testpris": 549,
     "status": "verifierad",
     "kommentar": "Verifierad hos Flexit.",
     "kallor": [
@@ -122,6 +138,7 @@
     "ersatter": "Flexit 117746",
     "tillverkarensRad": null,
     "pris": null,
+    "testpris": 549,
     "status": "delvis",
     "kommentar": "Återförsäljare, EAN från Flexit.",
     "kallor": [
@@ -141,6 +158,7 @@
     "ersatter": "Östberg 6000211 (sats)",
     "tillverkarensRad": null,
     "pris": null,
+    "testpris": 449,
     "status": "delvis",
     "kommentar": "Proffshandel/grossist.",
     "kallor": [
@@ -160,6 +178,7 @@
     "ersatter": "Östberg 6000282, EAN 7331445026090",
     "tillverkarensRad": null,
     "pris": null,
+    "testpris": 449,
     "status": "verifierad",
     "kommentar": "Verifierad: grossist (Ahlsell).",
     "kallor": [
@@ -178,6 +197,7 @@
     "ersatter": "Swegon W304F",
     "tillverkarensRad": null,
     "pris": null,
+    "testpris": 449,
     "status": "ska-verifieras",
     "kommentar": "Återförsäljare. Satsens innehåll skiljer sig mellan källor. Verifiera med Swegon.",
     "kallor": [

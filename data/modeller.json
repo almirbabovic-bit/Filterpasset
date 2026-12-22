@@ -27,6 +27,6 @@
   { "id": "ostberg-heru-90s", "typ": "ftx", "tillverkare": "Östberg", "modell": "HERU 90 S / 90 S EC", "filter": "heru-s", "sokord": ["Ostberg"] },
   { "id": "ostberg-heru-100s", "typ": "ftx", "tillverkare": "Östberg", "modell": "HERU 100 S / 100 S EC", "filter": "heru-s", "sokord": ["Ostberg"] },
   { "id": "ostberg-heru-100-nextgen", "typ": "ftx", "tillverkare": "Östberg", "modell": "HERU 100 S EC NextGen", "filter": "heru-nextgen", "sokord": ["Ostberg", "Next Gen"] },
-  { "id": "swegon-casa-w3", "typ": "ftx", "tillverkare": "Swegon", "modell": "CASA W3", "filter": "swegon-casa-w", "sokord": ["W3 Smart"] },
-  { "id": "swegon-casa-w4", "typ": "ftx", "tillverkare": "Swegon", "modell": "CASA W4", "filter": "swegon-casa-w", "sokord": ["W4 Smart"] }
+  { "id": "swegon-casa-w3", "typ": "ftx", "tillverkare": "Swegon", "modell": "CASA W3", "filter": "swegon-casa-w", "notis": "Swegon anger i sin underhållsinstruktion att bara originalfilter ska användas. Vårt filter är kompatibelt, inte original.", "sokord": ["W3 Smart"] },
+  { "id": "swegon-casa-w4", "typ": "ftx", "tillverkare": "Swegon", "modell": "CASA W4", "filter": "swegon-casa-w", "notis": "Swegon anger i sin underhållsinstruktion att bara originalfilter ska användas. Vårt filter är kompatibelt, inte original.", "sokord": ["W4 Smart"] }
 ]

@@ -8,5 +8,29 @@
   "epost": "",
   "adress": "",
   "forstaLeveransVecka": "",
-  "dagarForeDragning": 7
+  "dagarForeDragning": 7,
+  "fraktIngar": true,
+  "erbjudande": {
+    "_info": "Vad en leverans innehåller per typ av aggregat. Förslag från kalkylen 11 dec 2026, inte beslutat. intervall = månader mellan leveranser. paminnelse = SMS var X:e månad (0 = bara när leveransen kommer).",
+    "ftx": {
+      "namn": "Filtersats",
+      "enhet": "sats",
+      "ny": "Ny",
+      "en": "En",
+      "antal": 0,
+      "intervall": [6, 12],
+      "forvalt": 6,
+      "paminnelse": 0
+    },
+    "franluft": {
+      "namn": "Filterbox",
+      "enhet": "box",
+      "ny": "Ny",
+      "en": "En",
+      "antal": 4,
+      "intervall": [12, 24],
+      "forvalt": 12,
+      "paminnelse": 3
+    }
+  }
 }

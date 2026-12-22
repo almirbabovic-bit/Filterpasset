@@ -15,8 +15,10 @@ Allt publiceras automatiskt när du sparar en ändring på `main`. Det tar ungef
 | Filtermått, filterklass, pris, källor | `data/filter.json` |
 | Namn, org.nr, e-post, leveransvecka, testläge | `site.config.json` |
 | Texter på sidorna | `build.mjs` |
+| Vad en leverans innehåller och hur ofta | `erbjudande` i `site.config.json` |
 | Utseende | `assets/site.css` |
-| Sök, guide, kassa, ånger, uppsägning | `assets/site.js` |
+| Filterbilder | `verktyg/README.md` |
+| Sök, kassa, Mina sidor, ånger | `assets/site.js` |
 
 Redigera direkt på github.com: öppna filen, klicka på pennan, ändra och välj **Commit changes**.
 
@@ -38,13 +40,13 @@ Om något är fel stoppas bygget, och felet står i klartext under **Actions**. 
 
 ### Priser
 
-Sätt `"pris": 349` (kr inkl. moms per leverans) på filtret i `data/filter.json`. Tills dess visas en gul platshållare.
+Sätt `"pris": 449` (kr inkl. moms per leverans) på filtret i `data/filter.json`. Tills dess visas `testpris`, som är förslaget från kalkylen. Testpriser är prickade under och syns bara i testläge. Saknas även testpris visas en gul platshållare.
 
 ## Testläge
 
 I `site.config.json`:
 
-- `"testlage": true` visar den gula testbannern, testpanelen (mätvärden och händelselogg) och UX- och juridikanteckningarna.
+- `"testlage": true` visar testraden högst upp, testpriserna, testpanelen (mätvärden och händelselogg) och UX- och juridikanteckningarna.
 - `"doljForSokmotorer": true` ger `noindex` på alla sidor och en `robots.txt` som stänger ute sökmotorer.
 
 Sätt båda till `false` först när sajten ska lanseras.
@@ -58,13 +60,19 @@ npx serve _site
 
 Kräver Node 18 eller senare. Inga paket behöver installeras.
 
+## Gå tillbaka till en tidigare design
+
+Versionen före omgörningen 22 december 2026 är sparad som taggen `design-v2-2026-12-22`.
+
 ## Kvar innan lansering
 
 - [ ] Verifiera filterdata med grossist. Se `status` och `kommentar` per filter.
-- [ ] Priser, frakt och rabatt för abonnemang.
+- [ ] Riktiga priser. Beslut om frakten ingår (`fraktIngar`) och om abonnemang och engångsköp ska kosta lika mycket.
+- [ ] Underlag från leverantören för de tre löftena på startsidan (mått, testrapport ISO 16890, tryckfall). Ta bort dem annars.
+- [ ] Villkor för "Fel filter? Vi skickar rätt eller betalar tillbaka."
 - [ ] Riktig Stripe-integration. Kort sparas och dras vid leverans (`trial_end`), uppsägning via Stripes kundportal.
 - [ ] Villkor, integritetspolicy och cookieförteckning granskade av jurist.
 - [ ] Formulering på beställningsknappen och ångerfunktionen kontrollerade mot distansavtalslagen.
-- [ ] Egna foton på aggregat och typskyltar, eller bilder med tillstånd.
+- [ ] Egna foton på filter och typskyltar, eller bilder med tillstånd. Filterbilderna är 3D-bilder.
 - [ ] Namn och domän. Byt `bas` i `site.config.json` till `/` vid egen domän.
 - [ ] SMS- och e-postleverantör.
